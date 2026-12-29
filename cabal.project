@@ -1,0 +1,5 @@
+packages: .
+
+-- Every library is compiled the same way.
+package *
+  optimization: 2

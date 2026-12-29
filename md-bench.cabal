@@ -1,67 +1,59 @@
-cabal-version:        2.4
-name:                 md-bench
-version:              0.0.1.0
-tested-with:          GHC==9.10.3
-license:              BSD-3-Clause
-license-file:         LICENSE.md
-author:               Mark Karpov <markkarpov92@gmail.com>
-maintainer:           Mark Karpov <markkarpov92@gmail.com>
-homepage:             https://github.com/mrkkrp/md-bench
-bug-reports:          https://github.com/mrkkrp/md-bench/issues
-category:             Text
-synopsis:             Benchmark comparing Haskell markdown libraries
-build-type:           Simple
-description:          Benchmark comparing Haskell markdown libraries.
-extra-doc-files:      README.md
-data-files:           data/README.md
+cabal-version: 2.4
+name: md-bench
+version: 0.0.1.0
+synopsis: Benchmark comparing Haskell markdown libraries
+description: Benchmark comparing Haskell markdown libraries.
+license: BSD-3-Clause
+license-file: LICENSE.md
+author: Mark Karpov <markkarpov92@gmail.com>
+maintainer: Mark Karpov <markkarpov92@gmail.com>
+homepage: https://github.com/mrkkrp/md-bench
+bug-reports: https://github.com/mrkkrp/md-bench/issues
+category: Text
+tested-with: ghc ==9.14.2
+extra-doc-files: README.md
 
 source-repository head
-  type:               git
-  location:           https://github.com/mrkkrp/md-bench.git
+  type: git
+  location: https://github.com/mrkkrp/md-bench.git
+
+common shared
+  default-language: GHC2021
+  ghc-options:
+    -Wall
+    -O2
+
+  build-depends:
+    base,
+    text,
 
 library
-  hs-source-dirs:     src
-  build-depends:      base
-                    , blaze-html
-                    , cmark
-                    , commonmark
-                    , lucid
-                    , mmark
-                    , pandoc
-                    , text
-  exposed-modules:    MD
-  ghc-options:        -O2 -Wall
-  default-language:   GHC2021
+  import: shared
+  hs-source-dirs: src
+  exposed-modules: MD
+  build-depends:
+    blaze-html,
+    cmark,
+    commonmark,
+    lucid,
+    mmark,
+    pandoc,
 
 executable md-bench
-  main-is:            Main.hs
-  hs-source-dirs:     app
-  build-depends:      base
-                    , md-bench
-                    , text
-  ghc-options:        -O2 -Wall
-  default-language:   GHC2021
+  import: shared
+  main-is: Main.hs
+  hs-source-dirs: app
+  build-depends: md-bench
 
-benchmark bench-speed
-  main-is:            Main.hs
-  hs-source-dirs:     bench/speed
-  type:               exitcode-stdio-1.0
-  build-depends:      base
-                    , criterion
-                    , text
-                    , deepseq
-                    , md-bench
-  ghc-options:        -O2 -Wall
-  default-language:   GHC2021
+benchmark bench
+  import: shared
+  type: exitcode-stdio-1.0
+  main-is: Main.hs
+  hs-source-dirs: bench
+  ghc-options:
+    -rtsopts
+    -with-rtsopts=-T
 
-benchmark bench-memory
-  main-is:            Main.hs
-  hs-source-dirs:     bench/memory
-  type:               exitcode-stdio-1.0
-  build-depends:      base
-                    , deepseq
-                    , text
-                    , weigh
-                    , md-bench
-  ghc-options:        -O2 -Wall
-  default-language:   GHC2021
+  build-depends:
+    md-bench,
+    tasty-bench,
